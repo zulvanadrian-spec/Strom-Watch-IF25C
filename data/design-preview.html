@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STORM WATCH — Pratinjau Design System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/design-tokens.css" />
+
+    <style>
+      /* Gaya khusus halaman pratinjau ini saja */
+      .pv {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      .pv h1 {
+        font-size: var(--sw-text-3xl);
+        letter-spacing: -0.02em;
+        margin: 0 0 4px;
+      }
+      .pv h2 {
+        font-size: var(--sw-text-lg);
+        margin: 40px 0 14px;
+      }
+      .pv .muted {
+        color: var(--sw-text-muted);
+        margin: 0;
+      }
+      .pv .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+      .pv .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      .swatch {
+        border-radius: var(--sw-radius-md);
+        overflow: hidden;
+        border: 1px solid var(--sw-border);
+        background: #fff;
+      }
+      .swatch i {
+        display: block;
+        height: 56px;
+      }
+      .swatch div {
+        padding: 8px 10px;
+        font-size: var(--sw-text-sm);
+      }
+      .swatch small {
+        color: var(--sw-text-muted);
+        display: block;
+      }
+      .shadow-box {
+        height: 70px;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border-radius: var(--sw-radius-lg);
+        font-size: var(--sw-text-sm);
+        color: var(--sw-text-muted);
+      }
+      .stage {
+        border-radius: var(--sw-radius-xl);
+        padding: 28px;
+        background: linear-gradient(135deg, #bae6fd, #ede9fe 60%, #e0f2fe);
+      }
+      .side-demo {
+        width: 240px;
+        border-radius: var(--sw-radius-xl);
+        padding: 20px 14px;
+        background: var(--sw-gradient-sidebar);
+        color: #fff;
+      }
+      .side-demo b {
+        display: block;
+        letter-spacing: 0.04em;
+      }
+      .side-demo small {
+        opacity: 0.85;
+      }
+      .side-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border-radius: var(--sw-radius-md);
+        font-weight: 600;
+        font-size: var(--sw-text-base);
+        opacity: 0.92;
+      }
+      .side-item.active {
+        background: rgba(255, 255, 255, 0.18);
+        opacity: 1;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      }
+      .tag {
+        font-size: var(--sw-text-xs);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--sw-royal);
+      }
+    </style>
+  </head>
+
+  <body class="sw-app">
+    <main class="pv">
+      <p class="tag">Fase 2 · Design Foundation</p>
+      <h1>STORM WATCH — IF25C EDITION</h1>
+      <p class="muted">
+        Pratinjau fondasi desain. Semua angka dan teks di halaman ini hanya
+        <b>contoh tampilan</b>, bukan data sensor.
+      </p>
+
+      <h2>Warna</h2>
+      <div class="grid">
+        <div class="swatch">
+          <i style="background: var(--sw-sky)"></i>
+          <div><b>Sky Blue</b><small>#38BDF8</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-ocean)"></i>
+          <div><b>Ocean Blue</b><small>#0EA5E9</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-royal)"></i>
+          <div><b>Royal Blue</b><small>#2563EB</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-ice)"></i>
+          <div><b>Ice Blue</b><small>#E0F2FE</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-lavender)"></i>
+          <div><b>Soft Lavender</b><small>#EDE9FE</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-navy)"></i>
+          <div><b>Dark Navy</b><small>#0F172A</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-slate)"></i>
+          <div><b>Secondary Text</b><small>#64748B</small></div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-royal-deep)"></i>
+          <div>
+            <b>Royal Deep</b><small>#1E40AF · turunan, dasar sidebar</small>
+          </div>
+        </div>
+        <div class="swatch">
+          <i style="background: var(--sw-ocean-deep)"></i>
+          <div>
+            <b>Ocean Deep</b><small>#0284C7 · turunan, ujung kartu aksen</small>
+          </div>
+        </div>
+      </div>
+
+      <h2>Status</h2>
+      <div class="row">
+        <span class="sw-pill sw-pill--success">Online</span>
+        <span class="sw-pill sw-pill--warning">Ramai</span>
+        <span class="sw-pill sw-pill--danger">Offline</span>
+        <span class="sw-pill sw-pill--info">Menerima sinyal</span>
+        <span class="sw-pill">Belum ada data</span>
+      </div>
+
+      <h2>Tipografi — Plus Jakarta Sans</h2>
+      <div class="sw-card">
+        <div
+          style="
+            font-size: var(--sw-text-3xl);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+          "
+        >
+          Monitoring Overview
+        </div>
+        <div style="font-size: var(--sw-text-xl); font-weight: 600">
+          Judul bagian
+        </div>
+        <div style="font-size: var(--sw-text-base)">
+          Teks isi: Ringkasan sinyal petir dan kondisi cuaca dari perangkat.
+        </div>
+        <div class="muted" style="font-size: var(--sw-text-sm)">
+          Teks pendukung dan keterangan kecil
+        </div>
+      </div>
+
+      <h2>Kartu statistik</h2>
+      <div class="grid">
+        <a
+          href="#"
+          class="sw-card sw-card--accent sw-card--interactive"
+          onclick="return false;"
+        >
+          <div class="row" style="justify-content: space-between">
+            <div class="sw-stat">
+              <span class="sw-stat__label">Kartu aksen</span>
+            </div>
+            <span class="sw-icon-badge sw-icon-badge--glass"
+              ><i class="bi bi-lightning-charge-fill"></i
+            ></span>
+          </div>
+          <div class="sw-stat" style="margin-top: 14px">
+            <span class="sw-stat__value"
+              >12<span class="sw-stat__decimal">.0</span></span
+            >
+            <span class="sw-stat__note">Metrik utama (contoh)</span>
+          </div>
+        </a>
+
+        <a
+          href="#"
+          class="sw-card sw-card--interactive"
+          onclick="return false;"
+        >
+          <div class="row" style="justify-content: space-between">
+            <div class="sw-stat">
+              <span class="sw-stat__label">Kartu biasa, bisa diklik</span>
+            </div>
+            <span class="sw-icon-badge"
+              ><i class="bi bi-thermometer-half"></i
+            ></span>
+          </div>
+          <div class="sw-stat" style="margin-top: 14px">
+            <span class="sw-stat__value"
+              >29<span class="sw-stat__decimal">.4</span
+              ><span class="sw-stat__unit">°C</span></span
+            >
+            <span class="sw-stat__note">Arahkan kursor untuk efek hover</span>
+          </div>
+        </a>
+
+        <div class="sw-card">
+          <div class="row" style="justify-content: space-between">
+            <div class="sw-stat">
+              <span class="sw-stat__label">Kartu tanpa klik</span>
+            </div>
+            <span class="sw-icon-badge sw-icon-badge--lavender"
+              ><i class="bi bi-speedometer"></i
+            ></span>
+          </div>
+          <div class="sw-stat" style="margin-top: 14px">
+            <span class="sw-stat__value"
+              >1008<span class="sw-stat__decimal">.0</span
+              ><span class="sw-stat__unit">hPa</span></span
+            >
+            <span class="sw-stat__note">Tidak terangkat saat disorot</span>
+          </div>
+        </div>
+
+        <div class="sw-card">
+          <div class="sw-stat">
+            <span class="sw-stat__label">Loading (skeleton)</span>
+          </div>
+          <span
+            class="sw-skeleton"
+            style="height: 30px; width: 60%; margin-top: 14px"
+          ></span>
+          <span
+            class="sw-skeleton"
+            style="height: 12px; width: 85%; margin-top: 10px"
+          ></span>
+        </div>
+      </div>
+
+      <h2>Tombol</h2>
+      <div class="row">
+        <button class="sw-btn sw-btn--primary">
+          <i class="bi bi-arrow-repeat"></i> Utama
+        </button>
+        <button class="sw-btn sw-btn--ghost">Sekunder</button>
+        <button
+          class="sw-btn sw-btn--ghost sw-btn--icon"
+          aria-label="Contoh tombol ikon"
+        >
+          <i class="bi bi-three-dots"></i>
+        </button>
+      </div>
+
+      <h2>Tabel</h2>
+      <div class="sw-card">
+        <table class="sw-table">
+          <thead>
+            <tr>
+              <th>Jam (UTC)</th>
+              <th>Kekuatan</th>
+              <th>Tebakan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>00:00:01</td>
+              <td>-30.0</td>
+              <td><span class="sw-pill sw-pill--danger">Contoh A</span></td>
+            </tr>
+            <tr>
+              <td>00:00:02</td>
+              <td>-45.0</td>
+              <td><span class="sw-pill">Contoh B</span></td>
+            </tr>
+            <tr>
+              <td>00:00:03</td>
+              <td>-35.0</td>
+              <td><span class="sw-pill sw-pill--danger">Contoh A</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Sudut dan bayangan</h2>
+      <div class="grid">
+        <div class="shadow-box" style="box-shadow: var(--sw-shadow-sm)">
+          shadow-sm
+        </div>
+        <div class="shadow-box" style="box-shadow: var(--sw-shadow-md)">
+          shadow-md
+        </div>
+        <div class="shadow-box" style="box-shadow: var(--sw-shadow-lg)">
+          shadow-lg
+        </div>
+        <div class="shadow-box" style="border-radius: var(--sw-radius-pill)">
+          radius pill
+        </div>
+      </div>
+
+      <h2>Sidebar dan kaca</h2>
+      <div class="stage">
+        <div class="row" style="align-items: flex-start; gap: 24px">
+          <div class="side-demo">
+            <b>STORM WATCH</b>
+            <small>IF25C EDITION</small>
+            <div style="margin-top: 18px">
+              <div class="side-item">
+                <i class="bi bi-grid-fill"></i> Main Menu
+                <i class="bi bi-chevron-down" style="margin-left: auto"></i>
+              </div>
+              <div class="side-item active">
+                <i class="bi bi-house-door-fill"></i> Overview
+              </div>
+              <div class="side-item">
+                <i class="bi bi-lightning-charge-fill"></i> Lightning
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-card sw-card--glass" style="flex: 1; min-width: 240px">
+            <b>Kartu kaca</b>
+            <p class="muted" style="margin: 6px 0 0">
+              Latar buram semi-transparan. Dipakai hemat: sidebar, overlay, dan
+              kartu tertentu, supaya tetap ringan di HP.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Animasi muncul saat scroll</h2>
+      <div class="grid">
+        <div class="sw-card sw-reveal">Muncul 1</div>
+        <div class="sw-card sw-reveal">Muncul 2</div>
+        <div class="sw-card sw-reveal">Muncul 3</div>
+      </div>
+      <p class="muted" style="margin-top: 10px">
+        Nonaktif otomatis jika sistem memilih "reduced motion".
+      </p>
+    </main>
+
+    <script>
+      // Hanya untuk demo animasi muncul saat scroll
+      document.documentElement.classList.add("sw-js");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+
+      document.querySelectorAll(".sw-reveal").forEach((el, i) => {
+        el.style.transitionDelay = i * 80 + "ms";
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

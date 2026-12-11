@@ -1,0 +1,229 @@
+/* =========================================================
+   STORM WATCH — IF25C EDITION
+   TEMA TERANG (Fase 4)
+
+   style.css lama dibangun dengan variabel warna, jadi
+   mengganti nilai variabel di bawah sudah membuat seluruh
+   halaman berpindah ke tema terang. Halaman selain Overview
+   dirapikan lebih lanjut di Fase 5.
+   Dimuat setelah style.css dan sidebar.css.
+========================================================= */
+
+:root {
+  --bg-primary: #f4f9fe;
+  --bg-sidebar: rgba(255, 255, 255, 0.78);
+  --bg-card: #ffffff;
+  --bg-hover: #eaf4fd;
+
+  --border-color: rgba(148, 163, 184, 0.28);
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  --accent-blue: #2563eb;
+  --accent-yellow: #f59e0b;
+  --accent-cyan: #0ea5e9;
+  --accent-purple: #7c3aed;
+}
+
+body {
+  font-family: var(--sw-font);
+  color: var(--sw-text);
+  background: var(--sw-gradient-page);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--sw-topbar-height);
+
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid var(--sw-border);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .topbar {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+.topbar h6 {
+  font-size: 0.95rem;
+  font-weight: var(--sw-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.topbar span {
+  font-size: 0.7rem;
+}
+
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius-md);
+  background: #fff;
+  color: var(--sw-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform var(--sw-dur-sm) var(--sw-ease),
+    box-shadow var(--sw-dur-md) var(--sw-ease),
+    border-color var(--sw-dur-md) var(--sw-ease);
+}
+
+.menu-toggle:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: var(--sw-shadow-sm);
+}
+
+.menu-toggle:active {
+  transform: scale(0.94);
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--sw-ocean);
+  outline-offset: 2px;
+}
+
+/* Indikator koneksi berupa pil; warnanya diatur lewat class dari api.js */
+.live-indicator {
+  padding: 6px 12px;
+  border-radius: var(--sw-radius-pill);
+  background: var(--sw-neutral-bg);
+  color: var(--sw-neutral-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.live-indicator.is-online {
+  background: var(--sw-success-bg);
+  color: var(--sw-success-text);
+}
+
+.live-indicator.is-offline {
+  background: var(--sw-danger-bg);
+  color: var(--sw-danger-text);
+}
+
+.current-time {
+  font-weight: var(--sw-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Komponen lama (dirapikan penuh di Fase 5) ---------- */
+
+.stat-card,
+.panel-card {
+  border-radius: var(--sw-radius-lg);
+  box-shadow: var(--sw-shadow-sm);
+}
+
+.stat-link {
+  transition:
+    transform var(--sw-dur-md) var(--sw-ease),
+    box-shadow var(--sw-dur-md) var(--sw-ease),
+    border-color var(--sw-dur-md) var(--sw-ease);
+}
+
+.stat-link:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sw-shadow-md);
+}
+
+.main-footer {
+  color: var(--sw-text-muted);
+}
+
+/* Warna teks status: lebih gelap agar terbaca di latar putih */
+.status-normal,
+.status-online {
+  color: var(--sw-success-text);
+}
+
+.status-ramai {
+  color: var(--sw-warning-text);
+}
+
+.status-offline {
+  color: var(--sw-danger-text);
+}
+
+.status-hujan {
+  color: var(--sw-info-text);
+}
+
+.status-kering {
+  color: var(--sw-text-muted);
+}
+
+/* Pil status (dipakai api.js) */
+.pill {
+  padding: 3px 10px;
+  background: var(--sw-neutral-bg);
+  color: var(--sw-neutral-text);
+  font-size: 0.7rem;
+}
+
+.pill-petir {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.pill-lain,
+.pill-wait {
+  background: var(--sw-neutral-bg);
+  color: var(--sw-neutral-text);
+}
+
+.pill-ok {
+  background: var(--sw-success-bg);
+  color: var(--sw-success-text);
+}
+
+.pill-offline {
+  background: var(--sw-danger-bg);
+  color: var(--sw-danger-text);
+}
+
+.device-marker {
+  text-shadow: 0 2px 5px rgba(15, 23, 42, 0.45);
+}
+
+/* ---------- Topbar di layar kecil ---------- */
+
+.topbar h6 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .topbar-left {
+    gap: 10px;
+  }
+
+  /* Subjudul dan tanggal disembunyikan agar topbar tidak berdesakan */
+  .topbar-left > div > span,
+  #currentDate {
+    display: none;
+  }
+
+  .content-area {
+    padding: 20px 16px;
+  }
+}

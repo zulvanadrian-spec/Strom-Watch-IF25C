@@ -1,0 +1,501 @@
+/* =========================================================
+   STORM WATCH — IF25C EDITION
+   DESIGN TOKENS & KOMPONEN DASAR (Fase 2)
+
+   Semua nama diawali "sw-" supaya tidak bentrok dengan CSS
+   lama. File ini belum dipakai oleh halaman dashboard;
+   penerapannya dimulai di Fase 3.
+========================================================= */
+
+:root {
+  /* ---------- Palet utama (dari brief) ---------- */
+  --sw-sky: #38bdf8;
+  --sw-ocean: #0ea5e9;
+  --sw-royal: #2563eb;
+  --sw-ice: #e0f2fe;
+  --sw-lavender: #ede9fe;
+  --sw-white: #ffffff;
+  --sw-navy: #0f172a;
+  --sw-slate: #64748b;
+
+  /* ---------- Turunan (lebih gelap, demi kontras teks putih) ---------- */
+  --sw-royal-deep: #1e40af;
+  --sw-ocean-deep: #0284c7;
+
+  /* ---------- Permukaan, border, teks ---------- */
+  --sw-bg: #f4f9fe;
+  --sw-surface: #ffffff;
+  --sw-border: rgba(148, 163, 184, 0.28);
+  --sw-border-strong: rgba(148, 163, 184, 0.45);
+  --sw-text: var(--sw-navy);
+  --sw-text-muted: var(--sw-slate);
+
+  /* ---------- Status (teks lebih gelap dari warna ikon) ---------- */
+  --sw-success: #16a34a;
+  --sw-success-text: #15803d;
+  --sw-success-bg: #dcfce7;
+
+  --sw-warning: #d97706;
+  --sw-warning-text: #b45309;
+  --sw-warning-bg: #fef3c7;
+
+  --sw-danger: #dc2626;
+  --sw-danger-text: #b91c1c;
+  --sw-danger-bg: #fee2e2;
+
+  --sw-info-text: #0369a1;
+  --sw-info-bg: var(--sw-ice);
+
+  --sw-neutral-text: #475569;
+  --sw-neutral-bg: #e2e8f0;
+
+  /* ---------- Gradien ---------- */
+  --sw-gradient-page:
+    radial-gradient(
+      900px 520px at 88% -8%,
+      rgba(56, 189, 248, 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      760px 520px at -8% 28%,
+      rgba(237, 233, 254, 0.9),
+      transparent 58%
+    ),
+    var(--sw-bg);
+
+  --sw-gradient-sidebar:
+    radial-gradient(
+      130% 55% at 0% 0%,
+      rgba(56, 189, 248, 0.45),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #2563eb 0%, #1d4ed8 55%, #1e40af 100%);
+
+  --sw-gradient-accent: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+
+  /* ---------- Tipografi ---------- */
+  --sw-font:
+    "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
+  --sw-text-xs: 0.6875rem; /* 11px */
+  --sw-text-sm: 0.78rem; /* 12.5px */
+  --sw-text-base: 0.875rem; /* 14px */
+  --sw-text-lg: 1rem; /* 16px */
+  --sw-text-xl: 1.25rem; /* 20px */
+  --sw-text-2xl: 1.625rem; /* 26px */
+  --sw-text-3xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+
+  --sw-weight-regular: 400;
+  --sw-weight-medium: 500;
+  --sw-weight-semibold: 600;
+  --sw-weight-bold: 700;
+
+  /* ---------- Jarak (kelipatan 4 px) ---------- */
+  --sw-space-1: 0.25rem;
+  --sw-space-2: 0.5rem;
+  --sw-space-3: 0.75rem;
+  --sw-space-4: 1rem;
+  --sw-space-5: 1.25rem;
+  --sw-space-6: 1.5rem;
+  --sw-space-8: 2rem;
+  --sw-space-10: 2.5rem;
+  --sw-space-14: 3.5rem;
+
+  /* ---------- Sudut ---------- */
+  --sw-radius-sm: 10px;
+  --sw-radius-md: 14px;
+  --sw-radius-lg: 20px;
+  --sw-radius-xl: 24px;
+  --sw-radius-pill: 999px;
+
+  /* ---------- Bayangan ---------- */
+  --sw-shadow-sm:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --sw-shadow-md:
+    0 10px 28px rgba(37, 99, 235, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --sw-shadow-lg: 0 18px 44px rgba(37, 99, 235, 0.16);
+  --sw-ring: 0 0 0 4px rgba(56, 189, 248, 0.28);
+
+  /* ---------- Kaca (glassmorphism) ---------- */
+  --sw-glass-bg: rgba(255, 255, 255, 0.72);
+  --sw-glass-border: 1px solid rgba(255, 255, 255, 0.75);
+  --sw-glass-blur: 14px;
+
+  /* ---------- Gerak ---------- */
+  --sw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sw-dur-sm: 150ms;
+  --sw-dur-md: 250ms;
+  --sw-dur-lg: 450ms;
+
+  /* ---------- Tata letak ---------- */
+  --sw-sidebar-width: 264px;
+  --sw-sidebar-collapsed: 84px;
+  --sw-topbar-height: 72px;
+}
+
+/* Hormati preferensi "reduced motion" dari sistem operasi */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sw-dur-sm: 0.01ms;
+    --sw-dur-md: 0.01ms;
+    --sw-dur-lg: 0.01ms;
+  }
+}
+
+/* =========================================================
+   DASAR
+   Dipakai dengan menambahkan class "sw-app" pada <body>
+========================================================= */
+
+.sw-app {
+  margin: 0;
+  font-family: var(--sw-font);
+  font-size: var(--sw-text-base);
+  line-height: 1.55;
+  color: var(--sw-text);
+  background: var(--sw-gradient-page);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sw-app :focus-visible {
+  outline: 2px solid var(--sw-ocean);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   KARTU
+========================================================= */
+
+.sw-card {
+  background: var(--sw-surface);
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius-lg);
+  box-shadow: var(--sw-shadow-sm);
+  padding: var(--sw-space-5);
+
+  transition:
+    transform var(--sw-dur-md) var(--sw-ease),
+    box-shadow var(--sw-dur-md) var(--sw-ease),
+    border-color var(--sw-dur-md) var(--sw-ease);
+}
+
+/* Kartu kaca: untuk sidebar, overlay, atau kartu tertentu saja */
+.sw-card--glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: var(--sw-glass-border);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .sw-card--glass {
+    background: var(--sw-glass-bg);
+    backdrop-filter: blur(var(--sw-glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--sw-glass-blur)) saturate(140%);
+  }
+}
+
+/* Kartu yang bisa diklik */
+.sw-card--interactive {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sw-card--interactive:hover {
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: var(--sw-shadow-md);
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+.sw-card--interactive:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Kartu aksen (satu metrik utama per halaman) */
+.sw-card--accent {
+  background: var(--sw-gradient-accent);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+}
+
+.sw-card--accent .sw-stat__label,
+.sw-card--accent .sw-stat__note,
+.sw-card--accent .sw-stat__unit,
+.sw-card--accent .sw-stat__decimal {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* =========================================================
+   ANGKA STATISTIK
+========================================================= */
+
+.sw-stat {
+  display: grid;
+  gap: var(--sw-space-1);
+}
+
+.sw-stat__label {
+  font-size: var(--sw-text-sm);
+  font-weight: var(--sw-weight-semibold);
+  color: var(--sw-text-muted);
+}
+
+.sw-stat__value {
+  font-size: var(--sw-text-2xl);
+  font-weight: var(--sw-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bagian desimal dibuat lebih pucat, seperti pada referensi */
+.sw-stat__decimal {
+  color: var(--sw-text-muted);
+  font-weight: var(--sw-weight-medium);
+}
+
+.sw-stat__unit {
+  margin-left: var(--sw-space-1);
+  font-size: var(--sw-text-base);
+  font-weight: var(--sw-weight-semibold);
+  color: var(--sw-text-muted);
+}
+
+.sw-stat__note {
+  font-size: var(--sw-text-sm);
+  color: var(--sw-text-muted);
+}
+
+/* =========================================================
+   LENCANA IKON
+========================================================= */
+
+.sw-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sw-radius-md);
+  background: var(--sw-ice);
+  color: var(--sw-royal);
+  font-size: 1.1rem;
+  transition: transform var(--sw-dur-md) var(--sw-ease);
+}
+
+.sw-icon-badge--lavender {
+  background: var(--sw-lavender);
+  color: #6d28d9;
+}
+
+.sw-icon-badge--glass {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Gerakan kecil pada ikon saat kartu disorot */
+.sw-card--interactive:hover .sw-icon-badge {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* =========================================================
+   TOMBOL
+========================================================= */
+
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sw-space-2);
+  padding: 0.6rem 1.15rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--sw-radius-pill);
+
+  font: var(--sw-weight-semibold) var(--sw-text-base) var(--sw-font);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    transform var(--sw-dur-sm) var(--sw-ease),
+    box-shadow var(--sw-dur-md) var(--sw-ease),
+    background var(--sw-dur-md) var(--sw-ease),
+    border-color var(--sw-dur-md) var(--sw-ease);
+}
+
+.sw-btn:hover {
+  transform: translateY(-1px);
+}
+
+.sw-btn:active {
+  transform: scale(0.97);
+}
+
+.sw-btn--primary {
+  background: var(--sw-gradient-accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.sw-btn--primary:hover {
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.34);
+}
+
+.sw-btn--ghost {
+  background: var(--sw-surface);
+  border-color: var(--sw-border-strong);
+  color: var(--sw-text);
+}
+
+.sw-btn--ghost:hover {
+  color: var(--sw-royal);
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: var(--sw-shadow-sm);
+}
+
+.sw-btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+/* =========================================================
+   PIL STATUS
+========================================================= */
+
+.sw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.25rem 0.7rem;
+
+  border-radius: var(--sw-radius-pill);
+  background: var(--sw-neutral-bg);
+  color: var(--sw-neutral-text);
+
+  font-size: 0.72rem;
+  font-weight: var(--sw-weight-semibold);
+  white-space: nowrap;
+}
+
+.sw-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sw-pill--success {
+  background: var(--sw-success-bg);
+  color: var(--sw-success-text);
+}
+.sw-pill--warning {
+  background: var(--sw-warning-bg);
+  color: var(--sw-warning-text);
+}
+.sw-pill--danger {
+  background: var(--sw-danger-bg);
+  color: var(--sw-danger-text);
+}
+.sw-pill--info {
+  background: var(--sw-info-bg);
+  color: var(--sw-info-text);
+}
+
+/* =========================================================
+   TABEL
+========================================================= */
+
+.sw-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--sw-text-base);
+}
+
+.sw-table th {
+  padding: 0.55rem 0.9rem;
+  font-size: var(--sw-text-xs);
+  font-weight: var(--sw-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--sw-text-muted);
+}
+
+.sw-table td {
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--sw-border);
+  transition: background var(--sw-dur-sm) var(--sw-ease);
+}
+
+.sw-table tbody tr:hover td {
+  background: rgba(224, 242, 254, 0.55);
+}
+
+.sw-table tbody tr:hover td:first-child {
+  border-top-left-radius: var(--sw-radius-sm);
+  border-bottom-left-radius: var(--sw-radius-sm);
+}
+
+.sw-table tbody tr:hover td:last-child {
+  border-top-right-radius: var(--sw-radius-sm);
+  border-bottom-right-radius: var(--sw-radius-sm);
+}
+
+/* =========================================================
+   LOADING (kerangka sebelum data pertama datang)
+========================================================= */
+
+.sw-skeleton {
+  display: block;
+  min-height: 1em;
+  border-radius: var(--sw-radius-sm);
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: sw-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes sw-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-skeleton {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   MUNCUL SAAT SCROLL
+   Hanya aktif jika JavaScript menambahkan class "sw-js"
+   pada <html>, jadi konten tidak pernah tersembunyi
+   ketika JavaScript gagal. Dipakai penuh di Fase 6.
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-js .sw-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity var(--sw-dur-lg) var(--sw-ease),
+      transform var(--sw-dur-lg) var(--sw-ease);
+  }
+
+  .sw-js .sw-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

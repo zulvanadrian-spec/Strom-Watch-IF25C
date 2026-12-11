@@ -1,0 +1,244 @@
+/* =========================================================
+   STORM WATCH — IF25C EDITION
+   HALAMAN OVERVIEW (Fase 4)
+
+   Memakai token dan komponen "sw-*" dari design-tokens.css.
+   Dimuat paling akhir.
+========================================================= */
+
+/* ---------- Header halaman ---------- */
+
+.ov-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sw-space-4);
+  margin-bottom: var(--sw-space-6);
+}
+
+.ov-eyebrow {
+  margin: 0 0 6px;
+  color: var(--sw-royal);
+  font-size: var(--sw-text-xs);
+  font-weight: var(--sw-weight-bold);
+  letter-spacing: 0.14em;
+}
+
+.ov-header h3 {
+  margin: 0 0 4px;
+  font-size: var(--sw-text-3xl);
+  font-weight: var(--sw-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.ov-header p:not(.ov-eyebrow) {
+  margin: 0;
+  color: var(--sw-text-muted);
+  font-size: var(--sw-text-base);
+}
+
+.ov-date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sw-space-2);
+  padding: 0.5rem 0.9rem;
+
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius-pill);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--sw-neutral-text);
+
+  font-size: var(--sw-text-sm);
+  font-weight: var(--sw-weight-semibold);
+}
+
+/* ---------- Grid bento 12 kolom ---------- */
+
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sw-space-4);
+}
+
+.ov-grid > * {
+  min-width: 0;
+}
+
+.ov-span-3 {
+  grid-column: span 3;
+}
+.ov-span-5 {
+  grid-column: span 5;
+}
+.ov-span-6 {
+  grid-column: span 6;
+}
+.ov-span-7 {
+  grid-column: span 7;
+}
+.ov-span-12 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1100px) {
+  .ov-span-3 {
+    grid-column: span 6;
+  }
+  .ov-span-5,
+  .ov-span-6,
+  .ov-span-7 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* HP: kartu utama tetap 2 kolom, baru 1 kolom di layar sangat sempit */
+@media (max-width: 560px) {
+  .ov-grid {
+    gap: var(--sw-space-3);
+  }
+
+  .ov-grid > .sw-card {
+    padding: var(--sw-space-4);
+  }
+
+  .ov-big {
+    font-size: var(--sw-text-2xl);
+  }
+
+  .ov-card-top .sw-icon-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .ov-span-3 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Kartu statistik ---------- */
+
+.ov-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sw-space-3);
+  margin-bottom: var(--sw-space-4);
+}
+
+.ov-big {
+  font-size: var(--sw-text-3xl);
+}
+
+/* ---------- Panel ---------- */
+
+.ov-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sw-space-3);
+  margin-bottom: var(--sw-space-4);
+}
+
+.ov-panel-head h6 {
+  margin: 0 0 2px;
+  font-size: var(--sw-text-lg);
+  font-weight: var(--sw-weight-bold);
+}
+
+.ov-panel-head span {
+  color: var(--sw-text-muted);
+  font-size: var(--sw-text-sm);
+}
+
+.ov-link {
+  color: var(--sw-royal);
+  font-size: var(--sw-text-sm);
+  font-weight: var(--sw-weight-semibold);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ov-link:hover {
+  color: var(--sw-royal-deep);
+  text-decoration: underline;
+}
+
+.ov-chart {
+  height: 300px;
+}
+
+.ov-table-wrap {
+  overflow-x: auto;
+}
+
+/* ---------- Tile sensor cuaca ---------- */
+
+.ov-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sw-space-3);
+}
+
+.ov-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--sw-space-3);
+  min-width: 0;
+  padding: var(--sw-space-4);
+
+  border: 1px solid transparent;
+  border-radius: var(--sw-radius-md);
+  background: rgba(224, 242, 254, 0.5);
+  color: inherit;
+  text-decoration: none;
+
+  transition:
+    transform var(--sw-dur-md) var(--sw-ease),
+    box-shadow var(--sw-dur-md) var(--sw-ease),
+    background var(--sw-dur-md) var(--sw-ease),
+    border-color var(--sw-dur-md) var(--sw-ease);
+}
+
+.ov-tile:hover {
+  color: inherit;
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: rgba(14, 165, 233, 0.4);
+  box-shadow: var(--sw-shadow-md);
+}
+
+.ov-tile:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.ov-tile:hover .sw-icon-badge {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.ov-tile .sw-stat {
+  min-width: 0;
+}
+
+.ov-tile .sw-stat__value {
+  font-size: var(--sw-text-xl);
+}
+
+@media (max-width: 1100px) {
+  .ov-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ov-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .ov-chart {
+    height: 240px;
+  }
+}

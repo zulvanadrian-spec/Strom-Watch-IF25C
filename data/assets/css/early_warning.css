@@ -1,0 +1,34 @@
+.ew-banner {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border-left: 8px solid var(--ew-color);
+  background: var(--ew-bg);
+  color: #1b1f23;
+}
+.ew-level {
+  align-self: center;
+  min-width: 6.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ew-color);
+}
+.ew-body { flex: 1 1 16rem; }
+.ew-text { font-weight: 600; }
+.ew-reasons { margin: .35rem 0 0; padding-left: 1.1rem; font-size: .92rem; }
+.ew-history { align-self: center; font-size: .85rem; }
+.ew-history ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+
+.ew-aman    { --ew-color: #1f7a4d; --ew-bg: #e7f4ec; }
+.ew-waspada { --ew-color: #8a6d00; --ew-bg: #fff6d6; }
+.ew-siaga   { --ew-color: #b34700; --ew-bg: #ffe9d6; }
+.ew-bahaya  { --ew-color: #b3001b; --ew-bg: #ffe0e4; }
+.ew-putus   { --ew-color: #5b6470; --ew-bg: #eceff2; display: block; }
+
+.ew-bahaya .ew-level { animation: ew-pulse 1.2s ease-in-out infinite; }
+@keyframes ew-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .ew-bahaya .ew-level { animation: none; } }
