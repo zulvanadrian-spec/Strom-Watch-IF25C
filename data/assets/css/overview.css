@@ -1,10 +1,9 @@
 /* =========================================================
    STORM WATCH — IF25C EDITION
-   HALAMAN OVERVIEW (Fase 4)
-
-   Memakai token dan komponen "sw-*" dari design-tokens.css.
-   Dimuat paling akhir.
-========================================================= */
+   HALAMAN OVERVIEW (ASYMMETRIC BENTO GRID BERSIH)
+   Desktop (>= 1024px): Hero kiri + 2x2 sensor kanan, grafik penuh.
+   Tablet/Mobile (< 1024px): 1 kolom, sensor 2x2 (1 kolom di < 480px).
+   ========================================================= */
 
 /* ---------- Header halaman ---------- */
 
@@ -13,8 +12,8 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--sw-space-4);
-  margin-bottom: var(--sw-space-6);
+  gap: var(--sw-space-3);
+  margin-bottom: var(--sw-space-4);
 }
 
 .ov-eyebrow {
@@ -23,6 +22,7 @@
   font-size: var(--sw-text-xs);
   font-weight: var(--sw-weight-bold);
   letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .ov-header h3 {
@@ -30,6 +30,7 @@
   font-size: var(--sw-text-3xl);
   font-weight: var(--sw-weight-bold);
   letter-spacing: -0.02em;
+  color: var(--sw-text);
 }
 
 .ov-header p:not(.ov-eyebrow) {
@@ -42,111 +43,240 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sw-space-2);
-  padding: 0.5rem 0.9rem;
-
+  padding: 0.5rem 0.95rem;
   border: 1px solid var(--sw-border);
   border-radius: var(--sw-radius-pill);
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.85);
   color: var(--sw-neutral-text);
-
   font-size: var(--sw-text-sm);
   font-weight: var(--sw-weight-semibold);
+  box-shadow: var(--sw-shadow-sm);
 }
 
-/* ---------- Grid bento 12 kolom ---------- */
+.ov-date i {
+  color: var(--sw-royal);
+}
+
+/* ---------- Grid Bento 12 kolom ---------- */
 
 .ov-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--sw-space-4);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .ov-grid > * {
   min-width: 0;
+  max-width: 100%;
 }
 
-.ov-span-3 {
-  grid-column: span 3;
+.ov-span-4 {
+  grid-column: span 4;
 }
-.ov-span-5 {
-  grid-column: span 5;
-}
-.ov-span-6 {
-  grid-column: span 6;
-}
-.ov-span-7 {
-  grid-column: span 7;
-}
+
 .ov-span-12 {
   grid-column: 1 / -1;
 }
 
-@media (max-width: 1100px) {
-  .ov-span-3 {
-    grid-column: span 6;
-  }
-  .ov-span-5,
-  .ov-span-6,
-  .ov-span-7 {
-    grid-column: 1 / -1;
-  }
+/* ---------- Asymmetric Bento Top (Hero Storm Risk + 2x2 Sensors) ---------- */
+
+.ov-bento-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--sw-space-4);
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
-/* HP: kartu utama tetap 2 kolom, baru 1 kolom di layar sangat sempit */
-@media (max-width: 560px) {
-  .ov-grid {
-    gap: var(--sw-space-3);
-  }
-
-  .ov-grid > .sw-card {
-    padding: var(--sw-space-4);
-  }
-
-  .ov-big {
-    font-size: var(--sw-text-2xl);
-  }
-
-  .ov-card-top .sw-icon-badge {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
-  }
+.ov-bento-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sw-space-3);
+  height: 100%;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(18px, 2.5vw, 28px);
+  border-radius: 20px;
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  background: linear-gradient(
+    140deg,
+    rgba(224, 242, 254, 0.78) 0%,
+    rgba(255, 255, 255, 0.96) 56%,
+    rgba(237, 233, 254, 0.52) 100%
+  );
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.03),
+    0 12px 28px rgba(37, 99, 235, 0.08);
+  transition:
+    transform var(--sw-dur-md) cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--sw-dur-md) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (max-width: 359px) {
-  .ov-span-3 {
-    grid-column: 1 / -1;
-  }
+.ov-bento-hero:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 8px rgba(15, 23, 42, 0.04),
+    0 18px 36px rgba(37, 99, 235, 0.12);
 }
 
-/* ---------- Kartu statistik ---------- */
+.ov-bento-hero::after {
+  content: "";
+  position: absolute;
+  right: -45px;
+  top: -45px;
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(37, 99, 235, 0.06) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.ov-hero-kicker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: var(--sw-weight-bold);
+  letter-spacing: 0.12em;
+  color: var(--sw-royal);
+}
+
+.ov-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sw-ocean);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+
+.ov-bento-hero #early-warning {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  min-width: 0;
+}
+
+.ov-bento-sensors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--sw-space-4);
+  height: 100%;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ov-bento-sensor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 6px 18px rgba(15, 23, 42, 0.04);
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.ov-bento-sensor .sw-stat,
+.ov-bento-sensor .sw-stat__value,
+.ov-bento-sensor .sw-stat__label,
+.ov-bento-sensor .sw-stat__note {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.ov-bento-sensor.sw-card--accent {
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.24);
+}
+
+.ov-bento-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sw-space-4);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ---------- Kartu statistik & Icon Badge Premium ---------- */
+
+.ov-grid > .sw-card {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 6px 18px rgba(15, 23, 42, 0.04);
+  padding: clamp(16px, 2vw, 20px);
+  transition:
+    transform var(--sw-dur-md) cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--sw-dur-md) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--sw-dur-md) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ov-grid .sw-icon-badge {
+  border-radius: 999px;
+}
+
+.ov-grid .sw-stat__label {
+  font-size: 0.78rem;
+  font-weight: var(--sw-weight-medium);
+}
 
 .ov-card-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--sw-space-3);
-  margin-bottom: var(--sw-space-4);
+  margin-bottom: var(--sw-space-2);
 }
 
 .ov-big {
-  font-size: var(--sw-text-3xl);
+  font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
 }
 
 /* ---------- Panel ---------- */
 
 .ov-panel-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--sw-space-3);
-  margin-bottom: var(--sw-space-4);
+  margin-bottom: 14px;
 }
 
 .ov-panel-head h6 {
   margin: 0 0 2px;
   font-size: var(--sw-text-lg);
   font-weight: var(--sw-weight-bold);
+  color: var(--sw-text);
 }
 
 .ov-panel-head span {
@@ -155,44 +285,67 @@
 }
 
 .ov-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  gap: 4px;
   color: var(--sw-royal);
   font-size: var(--sw-text-sm);
   font-weight: var(--sw-weight-semibold);
   white-space: nowrap;
   text-decoration: none;
+  border-radius: var(--sw-radius-sm);
+  transition:
+    color var(--sw-dur-sm) var(--sw-ease),
+    transform var(--sw-dur-sm) var(--sw-ease);
 }
 
 .ov-link:hover {
   color: var(--sw-royal-deep);
   text-decoration: underline;
+  transform: translateX(2px);
+}
+
+.ov-link:active {
+  transform: scale(0.97);
+}
+
+.ov-link:focus-visible {
+  outline: 2px solid var(--sw-ocean);
+  outline-offset: 2px;
 }
 
 .ov-chart {
-  height: 300px;
+  height: 230px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .ov-table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
-/* ---------- Tile sensor cuaca ---------- */
-
-.ov-tiles {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sw-space-3);
-}
+/* ---------- Tile sensor sekunder ---------- */
 
 .ov-tile {
   display: flex;
   align-items: center;
   gap: var(--sw-space-3);
   min-width: 0;
-  padding: var(--sw-space-4);
+  width: 100%;
+  max-width: 100%;
+  min-height: 76px;
+  padding: clamp(12px, 1.8vw, 16px);
 
-  border: 1px solid transparent;
+  border: 1px solid rgba(14, 165, 233, 0.14);
   border-radius: var(--sw-radius-md);
-  background: rgba(224, 242, 254, 0.5);
+  background: rgba(224, 242, 254, 0.45);
   color: inherit;
   text-decoration: none;
 
@@ -206,13 +359,18 @@
 .ov-tile:hover {
   color: inherit;
   transform: translateY(-2px);
-  background: #fff;
-  border-color: rgba(14, 165, 233, 0.4);
+  background: var(--sw-surface);
+  border-color: rgba(14, 165, 233, 0.42);
   box-shadow: var(--sw-shadow-md);
 }
 
 .ov-tile:active {
   transform: translateY(-1px) scale(0.99);
+}
+
+.ov-tile:focus-visible {
+  outline: 2px solid var(--sw-ocean);
+  outline-offset: 2px;
 }
 
 .ov-tile:hover .sw-icon-badge {
@@ -221,24 +379,113 @@
 
 .ov-tile .sw-stat {
   min-width: 0;
+  flex: 1 1 0;
+}
+
+.ov-tile .sw-stat__label,
+.ov-tile .sw-stat__value,
+.ov-tile .sw-stat__note {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .ov-tile .sw-stat__value {
-  font-size: var(--sw-text-xl);
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.55rem);
+  letter-spacing: -0.02em;
 }
 
-@media (max-width: 1100px) {
-  .ov-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* ---------- Breakpoint Responsif (Tablet & Mobile < 1024px) ---------- */
+
+@media (max-width: 1199px) {
+  .ov-span-4 {
+    grid-column: span 6;
+  }
+  .ov-span-4:last-child {
+    grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 480px) {
-  .ov-tiles {
-    grid-template-columns: 1fr;
+@media (max-width: 1023px) {
+  .ov-bento-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ov-bento-hero,
+  .ov-bento-sensors {
+    height: auto;
+  }
+
+  .ov-bento-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ov-span-4,
+  .ov-span-4:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .ov-grid {
+    gap: var(--sw-space-3);
+  }
+
+  .ov-bento-sensors,
+  .ov-bento-strip {
+    gap: var(--sw-space-3);
+  }
+
+  .ov-bento-sensor {
+    padding: 14px;
+  }
+
+  .ov-big {
+    font-size: clamp(1.35rem, 5.2vw, 1.7rem);
+  }
+
+  .ov-tile {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .ov-tile .sw-icon-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .ov-tile .sw-stat__value {
+    font-size: clamp(1.1rem, 4.4vw, 1.35rem);
+  }
+}
+
+@media (max-width: 479px) {
+  .ov-bento-sensors,
+  .ov-bento-strip {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ov-chart {
-    height: 240px;
+    height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-bento-hero,
+  .ov-tile,
+  .ov-link {
+    transition: none !important;
+  }
+
+  .ov-bento-hero:hover,
+  .ov-tile:hover,
+  .ov-tile:active,
+  .ov-tile:hover .sw-icon-badge,
+  .ov-link:hover,
+  .ov-link:active {
+    transform: none !important;
   }
 }

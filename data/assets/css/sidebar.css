@@ -12,26 +12,28 @@
 .sw-sidebar {
   --sw-w: var(--sw-sidebar-width);
 
-  position: sticky;
-  top: 12px;
-  align-self: flex-start;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  z-index: 40;
 
-  flex: 0 0 var(--sw-w);
-  width: var(--sw-w);
-  height: calc(100vh - 24px);
-  height: calc(100dvh - 24px);
-  margin: 12px;
+  width: 250px;
+  height: auto;
+  margin: 0;
   padding: 18px 14px 14px;
 
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 18px;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 
   background: var(--sw-gradient-sidebar);
   border-radius: var(--sw-radius-xl);
   box-shadow:
-    0 18px 40px rgba(30, 64, 175, 0.35),
+    0 18px 40px rgba(30, 64, 175, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
   color: #fff;
@@ -55,6 +57,7 @@
   align-items: center;
   gap: 12px;
   min-height: 48px;
+  flex-shrink: 0;
 }
 
 .sw-brand__logo {
@@ -114,8 +117,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   margin-left: auto;
 
   border: none;
@@ -141,16 +144,13 @@
 /* ---------- Navigasi ---------- */
 
 .sw-nav {
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-inline: -4px;
   padding: 2px 4px;
   overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: none;
 }
 
 .sw-nav::-webkit-scrollbar {
@@ -162,16 +162,17 @@
   position: relative;
   display: flex;
   align-items: center;
+  gap: 10px;
   width: 100%;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 10px 12px;
 
   border: none;
   border-radius: var(--sw-radius-md);
   background: transparent;
   color: rgba(255, 255, 255, 0.86);
 
-  font: var(--sw-weight-semibold) var(--sw-text-base) var(--sw-font);
+  font: var(--sw-weight-semibold) 0.84rem var(--sw-font);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -180,24 +181,27 @@
   transition:
     background var(--sw-dur-md) var(--sw-ease),
     color var(--sw-dur-md) var(--sw-ease),
-    box-shadow var(--sw-dur-md) var(--sw-ease);
+    box-shadow var(--sw-dur-md) var(--sw-ease),
+    transform var(--sw-dur-sm) var(--sw-ease);
 }
 
 .sw-nav__group:hover,
 .sw-nav__link:hover {
   background: rgba(255, 255, 255, 0.13);
   color: #fff;
+  transform: translateX(3px);
 }
 
 .sw-nav__group:active,
 .sw-nav__link:active {
   background: rgba(255, 255, 255, 0.2);
+  transform: scale(0.98);
 }
 
 .sw-nav__icon {
   flex-shrink: 0;
-  width: 20px;
-  font-size: 1.05rem;
+  width: 18px;
+  font-size: 1rem;
   text-align: center;
   transition: transform var(--sw-dur-md) var(--sw-ease);
 }
@@ -208,9 +212,9 @@
 }
 
 .sw-nav__label {
-  max-width: 190px;
-  margin-left: 12px;
-  overflow: hidden;
+  min-width: 0;
+  margin-left: 0;
+  overflow: visible;
 
   transition:
     max-width var(--sw-dur-lg) var(--sw-ease),
@@ -235,31 +239,26 @@
   transform: rotate(180deg);
 }
 
-/* Indikator menu aktif: latar terang + garis di kiri */
+/* Indikator menu aktif: pil lembut tanpa garis keras */
 .sw-nav__link.is-active {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
+  border-radius: 999px;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
-    0 8px 18px rgba(15, 23, 42, 0.18);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 6px 16px rgba(15, 23, 42, 0.14);
 }
 
 .sw-nav__link.is-active::before,
 .sw-nav__group.has-active[aria-expanded="false"]::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 11px;
-  bottom: 11px;
-  width: 3px;
-  border-radius: var(--sw-radius-pill);
-  background: #fff;
+  display: none;
 }
 
 /* Saat accordion tertutup, grup menandai bahwa menu aktif ada di dalamnya */
 .sw-nav__group.has-active[aria-expanded="false"] {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
+  border-radius: 999px;
 }
 
 /* ---------- Accordion Main Menu ---------- */
@@ -288,8 +287,8 @@
   flex-direction: column;
   gap: 4px;
   min-height: 0;
-  margin-left: 20px;
-  padding: 4px 0 4px 10px;
+  margin-left: 10px;
+  padding: 4px 0 4px 8px;
   overflow: hidden;
   border-left: 1px solid rgba(255, 255, 255, 0.22);
 }
@@ -299,6 +298,8 @@
 .sw-bottom {
   display: grid;
   gap: 10px;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .sw-system {
@@ -371,69 +372,23 @@ body[data-connection="offline"] .sw-status-dot {
   opacity: 0.7;
 }
 
-/* ---------- Sidebar mengecil (desktop/laptop): hanya ikon ---------- */
+/* ---------- Desktop (>= 1024px): Sidebar selalu penuh dengan seluruh menu terlihat ---------- */
 
-@media (min-width: 769px) {
+@media (min-width: 1024px) {
   .sw-sidebar.collapsed {
-    --sw-w: var(--sw-sidebar-collapsed);
-    padding-inline: 12px;
-  }
-
-  .sw-sidebar.collapsed .sw-brand {
-    justify-content: center;
-    gap: 0;
-  }
-
-  .sw-sidebar.collapsed .sw-brand__text {
-    max-width: 0;
-    opacity: 0;
-  }
-
-  /* Judul grup disembunyikan, daftar menu selalu terlihat sebagai ikon */
-  .sw-sidebar.collapsed .sw-nav__group {
-    display: none;
+    --sw-w: 250px;
+    padding: 18px 14px 14px;
   }
 
   .sw-sidebar.collapsed .sw-nav__sub {
     grid-template-rows: 1fr;
     visibility: visible;
   }
-
-  .sw-sidebar.collapsed .sw-nav__sub-inner {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: none;
-  }
-
-  .sw-sidebar.collapsed .sw-nav__link {
-    justify-content: center;
-    padding: 0;
-  }
-
-  .sw-sidebar.collapsed .sw-nav__label {
-    max-width: 0;
-    margin-left: 0;
-    opacity: 0;
-  }
-
-  .sw-sidebar.collapsed .sw-nav__link.is-active::before {
-    left: 3px;
-  }
-
-  .sw-sidebar.collapsed .sw-system {
-    justify-content: center;
-    padding: 12px 0;
-  }
-
-  .sw-sidebar.collapsed .sw-system__text,
-  .sw-sidebar.collapsed .sw-sidebar__footer {
-    display: none;
-  }
 }
 
-/* ---------- HP / tablet: sidebar menjadi panel geser ---------- */
+/* ---------- Tablet & HP (< 1024px): sidebar menjadi drawer fixed ---------- */
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .sw-sidebar {
     position: fixed;
     top: 0;
@@ -456,7 +411,8 @@ body[data-connection="offline"] .sw-status-dot {
       visibility 0s linear var(--sw-dur-lg);
   }
 
-  .sw-sidebar.show {
+  .sw-sidebar.show,
+  .sw-sidebar:not(.collapsed) {
     transform: none;
     visibility: visible;
     transition:
@@ -468,7 +424,6 @@ body[data-connection="offline"] .sw-status-dot {
     display: inline-flex;
   }
 
-  /* Latar gelap di belakang panel, muncul dengan fade */
   .sidebar-overlay {
     display: block;
     opacity: 0;
@@ -486,5 +441,36 @@ body[data-connection="offline"] .sw-status-dot {
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
+  }
+}
+
+@media (max-width: 768px) {
+  .sw-sidebar:not(.show) {
+    transform: translateX(-105%);
+    visibility: hidden;
+  }
+
+  .sw-sidebar.show {
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-sidebar,
+  .sw-nav__group,
+  .sw-nav__link,
+  .sw-nav__icon,
+  .sw-sidebar__close {
+    transition: none !important;
+  }
+
+  .sw-nav__group:hover,
+  .sw-nav__link:hover,
+  .sw-nav__group:active,
+  .sw-nav__link:active,
+  .sw-nav__group:hover .sw-nav__icon,
+  .sw-nav__link:hover .sw-nav__icon {
+    transform: none !important;
   }
 }

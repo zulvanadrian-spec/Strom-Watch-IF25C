@@ -42,16 +42,22 @@
     <!-- CSS Kartu Status Utama (User Awam) -->
     <style>
       .status-hero {
+        position: relative;
+        overflow: hidden;
         display: flex;
         align-items: center;
         gap: 16px;
-        padding: 18px 22px;
-        border-radius: 16px;
-        margin-bottom: 20px;
-        border-left: 6px solid transparent;
+        padding: 16px 20px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.03),
+          0 8px 22px rgba(15, 23, 42, 0.045);
         transition:
           background-color 0.3s ease,
-          border-color 0.3s ease;
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
       }
       .status-hero__icon {
         font-size: 2rem;
@@ -118,29 +124,39 @@
         background: #64748b;
         color: #fff;
       }
-      /* Desktop (>= 992px): Hilangkan burger & paksa sidebar selalu terbuka rapi */
-      @media (min-width: 992px) {
+      /* Desktop (>= 1024px): Sidebar fixed utuh & konten bergeser rapi */
+      @media (min-width: 1024px) {
         .menu-toggle,
         .sw-sidebar__close {
           display: none !important;
         }
+        #sidebar,
         .sw-sidebar {
-          width: 240px !important;
-          min-width: 240px !important;
+          position: fixed !important;
+          top: 16px !important;
+          left: 16px !important;
+          bottom: 16px !important;
+          width: 250px !important;
+          height: auto !important;
+          z-index: 40;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: space-between;
+          overflow-y: auto !important;
+          margin: 0 !important;
           transform: none !important;
         }
-        .sw-sidebar .sw-brand__text,
-        .sw-sidebar .sw-nav__label,
-        .sw-sidebar .sw-nav__chevron,
-        .sw-sidebar .sw-system__text,
-        .sw-sidebar .sw-sidebar__footer {
-          display: block !important;
-          opacity: 1 !important;
-          visibility: visible !important;
+        .topbar {
+          position: sticky !important;
+          top: 0 !important;
+          z-index: 30;
         }
         .main-content {
-          margin-left: 0 !important;
-          flex: 1 1 auto !important;
+          margin-left: 282px !important;
+          width: calc(100% - 282px) !important;
+          max-width: calc(100% - 282px) !important;
+          flex: none !important;
+          min-width: 0 !important;
         }
       }
     </style>
@@ -289,105 +305,32 @@
             </div>
           </div>
 
-          <!-- BANNER PERINGATAN DINI (EARLY WARNING) -->
-          <div id="early-warning"></div>
-
           <div class="ov-grid">
-            <!-- KARTU UTAMA (klik untuk detail) -->
-            <a
-              href="#lightning"
-              class="sw-card sw-card--accent sw-card--interactive ov-span-3"
-              data-goto="lightning"
-            >
-              <div class="ov-card-top">
-                <span class="sw-stat__label">Petir Terdeteksi</span>
-                <span class="sw-icon-badge sw-icon-badge--glass"
-                  ><i class="bi bi-lightning-charge-fill"></i
-                ></span>
-              </div>
-              <div class="sw-stat">
-                <span class="sw-stat__value ov-big" id="ovLightning">—</span>
-                <span class="sw-stat__note">Dalam 10 menit terakhir</span>
-              </div>
-            </a>
-
-            <a
-              href="#lightning"
-              class="sw-card sw-card--interactive ov-span-3"
-              data-goto="lightning"
-            >
-              <div class="ov-card-top">
-                <span class="sw-stat__label">Status Petir</span>
-                <span class="sw-icon-badge sw-icon-badge--lavender"
-                  ><i class="bi bi-activity"></i
-                ></span>
-              </div>
-              <div class="sw-stat">
-                <span class="sw-stat__value ov-big"
-                  ><span id="ovStatus">—</span></span
-                >
-                <span class="sw-stat__note">Kondisi 30 detik terakhir</span>
-              </div>
-            </a>
-
-            <a
-              href="#lightning"
-              class="sw-card sw-card--interactive ov-span-3"
-              data-goto="lightning"
-            >
-              <div class="ov-card-top">
-                <span class="sw-stat__label">Total Sambaran</span>
-                <span class="sw-icon-badge"
-                  ><i class="bi bi-bar-chart-line-fill"></i
-                ></span>
-              </div>
-              <div class="sw-stat">
-                <span class="sw-stat__value ov-big" id="ovTotal">—</span>
-                <span class="sw-stat__note">Sejak alat mulai memantau</span>
-              </div>
-            </a>
-
-            <a
-              href="#devices"
-              class="sw-card sw-card--interactive ov-span-3"
-              data-goto="devices"
-            >
-              <div class="ov-card-top">
-                <span class="sw-stat__label">Status Alat</span>
-                <span class="sw-icon-badge"
-                  ><i class="bi bi-cpu-fill"></i
-                ></span>
-              </div>
-              <div class="sw-stat">
-                <span class="sw-stat__value ov-big"
-                  ><span id="ovDevice">—</span></span
-                >
-                <span class="sw-stat__note" id="ovDeviceNote"
-                  >Menunggu koneksi pertama</span
-                >
-              </div>
-            </a>
-
-            <!-- KONDISI CUACA: satu tile per sensor -->
-            <div class="sw-card ov-span-12">
-              <div class="ov-panel-head">
-                <div>
-                  <h6>Kondisi Cuaca Sekitar</h6>
-                  <span>Pembacaan langsung dari lokasi alat</span>
+            <!-- BENTO TOP: HERO STATUS RISIKO BADAI (KIRI) + SENSOR 2x2 (KANAN) -->
+            <div class="ov-bento-top ov-span-12">
+              <div class="ov-bento-hero">
+                <div class="ov-hero-kicker">
+                  <span class="ov-hero-dot"></span>
+                  <span>STATUS RISIKO BADAI · REAL-TIME</span>
                 </div>
-                <a href="#weather" class="ov-link" data-goto="weather"
-                  >Lihat detail</a
-                >
+                <!-- BANNER PERINGATAN DINI (EARLY WARNING) -->
+                <div id="early-warning">
+                  <div class="ew-banner ew-putus">
+                    Memuat status peringatan dini dari sensor...
+                  </div>
+                </div>
               </div>
 
-              <div class="ov-tiles">
-                <a href="#weather" class="ov-tile" data-goto="weather">
-                  <span class="sw-icon-badge"
-                    ><i class="bi bi-thermometer-half"></i
-                  ></span>
-                  <div class="sw-stat">
+              <div class="ov-bento-sensors">
+                <a href="#weather" class="sw-card sw-card--interactive ov-bento-sensor" data-goto="weather">
+                  <div class="ov-card-top">
                     <span class="sw-stat__label">Suhu Udara</span>
-                    <span class="sw-stat__value"
+                    <span class="sw-icon-badge"
+                      ><i class="bi bi-thermometer-half"></i
+                    ></span>
+                  </div>
+                  <div class="sw-stat">
+                    <span class="sw-stat__value ov-big"
                       ><span id="ovTemp">—</span
                       ><span class="sw-stat__unit">°C</span></span
                     >
@@ -395,60 +338,133 @@
                   </div>
                 </a>
 
-                <a href="#weather" class="ov-tile" data-goto="weather">
-                  <span class="sw-icon-badge sw-icon-badge--lavender"
-                    ><i class="bi bi-speedometer"></i
-                  ></span>
-                  <div class="sw-stat">
+                <a href="#weather" class="sw-card sw-card--interactive ov-bento-sensor" data-goto="weather">
+                  <div class="ov-card-top">
                     <span class="sw-stat__label">Tekanan Udara</span>
-                    <span class="sw-stat__value"
+                    <span class="sw-icon-badge sw-icon-badge--lavender"
+                      ><i class="bi bi-speedometer"></i
+                    ></span>
+                  </div>
+                  <div class="sw-stat">
+                    <span class="sw-stat__value ov-big"
                       ><span id="ovPressure">—</span
                       ><span class="sw-stat__unit">hPa</span></span
                     >
-                    <span class="sw-stat__note"
-                      >Normal sekitar 1005–1015 hPa</span
-                    >
+                    <span class="sw-stat__note">Normal 1005–1015 hPa</span>
                   </div>
                 </a>
 
-                <a href="#weather" class="ov-tile" data-goto="weather">
-                  <span class="sw-icon-badge"
-                    ><i class="bi bi-cloud-rain-fill"></i
-                  ></span>
+                <a
+                  href="#lightning"
+                  class="sw-card sw-card--interactive ov-bento-sensor"
+                  data-goto="lightning"
+                >
+                  <div class="ov-card-top">
+                    <span class="sw-stat__label">Petir Terdeteksi</span>
+                    <span class="sw-icon-badge"
+                      ><i class="bi bi-lightning-charge-fill"></i
+                    ></span>
+                  </div>
                   <div class="sw-stat">
-                    <span class="sw-stat__label">Kondisi Hujan</span>
-                    <span class="sw-stat__value"
-                      ><span id="ovRain">—</span></span
-                    >
-                    <span class="sw-stat__note" id="ovRainNote"
-                      >Pantauan curah hujan</span
-                    >
+                    <span class="sw-stat__value ov-big" id="ovLightning">—</span>
+                    <span class="sw-stat__note">Dalam 10 menit terakhir</span>
                   </div>
                 </a>
 
-                <a href="#weather" class="ov-tile" data-goto="weather">
-                  <span class="sw-icon-badge sw-icon-badge--lavender"
-                    ><i class="bi bi-wind"></i
-                  ></span>
+                <a
+                  href="#lightning"
+                  class="sw-card sw-card--interactive ov-bento-sensor"
+                  data-goto="lightning"
+                >
+                  <div class="ov-card-top">
+                    <span class="sw-stat__label">Status Petir</span>
+                    <span class="sw-icon-badge sw-icon-badge--lavender"
+                      ><i class="bi bi-activity"></i
+                    ></span>
+                  </div>
                   <div class="sw-stat">
-                    <span class="sw-stat__label">Kecepatan Angin</span>
-                    <span class="sw-stat__value"
-                      ><span id="ovWind">—</span
-                      ><span class="sw-stat__unit">m/s</span></span
+                    <span class="sw-stat__value ov-big"
+                      ><span id="ovStatus">—</span></span
                     >
-                    <span class="sw-stat__note" id="ovWindNote"
-                      >Menunggu data angin</span
-                    >
+                    <span class="sw-stat__note">Kondisi 30 detik terakhir</span>
                   </div>
                 </a>
               </div>
             </div>
 
-            <!-- GRAFIK & SINYAL TERBARU -->
-            <div class="sw-card ov-span-7">
+            <!-- BARIS SEKUNDER BENTO: METRIK PENDUKUNG -->
+            <div class="ov-bento-strip ov-span-12">
+              <a
+                href="#lightning"
+                class="ov-tile"
+                data-goto="lightning"
+              >
+                <span class="sw-icon-badge"
+                  ><i class="bi bi-bar-chart-line-fill"></i
+                ></span>
+                <div class="sw-stat">
+                  <span class="sw-stat__label">Total Sambaran</span>
+                  <span class="sw-stat__value" id="ovTotal">—</span>
+                  <span class="sw-stat__note">Sejak alat mulai memantau</span>
+                </div>
+              </a>
+
+              <a
+                href="#devices"
+                class="ov-tile"
+                data-goto="devices"
+              >
+                <span class="sw-icon-badge"
+                  ><i class="bi bi-cpu-fill"></i
+                ></span>
+                <div class="sw-stat">
+                  <span class="sw-stat__label">Status Alat</span>
+                  <span class="sw-stat__value"
+                    ><span id="ovDevice">—</span></span
+                  >
+                  <span class="sw-stat__note" id="ovDeviceNote"
+                    >Menunggu koneksi pertama</span
+                  >
+                </div>
+              </a>
+
+              <a href="#weather" class="ov-tile" data-goto="weather">
+                <span class="sw-icon-badge"
+                  ><i class="bi bi-cloud-rain-fill"></i
+                ></span>
+                <div class="sw-stat">
+                  <span class="sw-stat__label">Kondisi Hujan</span>
+                  <span class="sw-stat__value"
+                    ><span id="ovRain">—</span></span
+                  >
+                  <span class="sw-stat__note" id="ovRainNote"
+                    >Pantauan curah hujan</span
+                  >
+                </div>
+              </a>
+
+              <a href="#weather" class="ov-tile" data-goto="weather">
+                <span class="sw-icon-badge sw-icon-badge--lavender"
+                  ><i class="bi bi-wind"></i
+                ></span>
+                <div class="sw-stat">
+                  <span class="sw-stat__label">Kecepatan Angin</span>
+                  <span class="sw-stat__value"
+                    ><span id="ovWind">—</span
+                    ><span class="sw-stat__unit">m/s</span></span
+                  >
+                  <span class="sw-stat__note" id="ovWindNote"
+                    >Menunggu data angin</span
+                  >
+                </div>
+              </a>
+            </div>
+
+            <!-- GRAFIK MEMBENTANG PENUH (FULL-WIDTH) -->
+            <div class="sw-card ov-span-12">
               <div class="ov-panel-head">
                 <div>
-                  <h6>Grafik Aktivitas Petir</h6>
+                  <h6>Grafik Aktivitas Petir &amp; Cuaca</h6>
                   <span>Perkembangan dalam 10 menit terakhir</span>
                 </div>
                 <a href="#lightning" class="ov-link" data-goto="lightning"
@@ -461,7 +477,8 @@
               </div>
             </div>
 
-            <div class="sw-card ov-span-5">
+            <!-- DETEKSI TERBARU, RINGKASAN & STATUS SENSOR -->
+            <div class="sw-card ov-span-4">
               <div class="ov-panel-head">
                 <div>
                   <h6>Deteksi Terbaru</h6>
@@ -484,7 +501,16 @@
                   <tbody id="ovRecentBody">
                     <tr>
                       <td colspan="3" class="text-center">
-                        Belum ada deteksi masuk
+                        <div class="sw-empty-table">
+                          <span class="sw-empty-table__icon"
+                            ><i class="bi bi-broadcast" aria-hidden="true"></i
+                          ></span>
+                          <strong>Belum ada deteksi masuk</strong>
+                          <span
+                            >Menunggu sinyal terbaru dari sensor pemantau
+                            petir.</span
+                          >
+                        </div>
                       </td>
                     </tr>
                   </tbody>
@@ -492,8 +518,7 @@
               </div>
             </div>
 
-            <!-- RINGKASAN & STATUS SENSOR -->
-            <div class="sw-card ov-span-6">
+            <div class="sw-card ov-span-4">
               <div class="ov-panel-head">
                 <div>
                   <h6>Ringkasan Aktivitas</h6>
@@ -523,7 +548,7 @@
               </ul>
             </div>
 
-            <div class="sw-card ov-span-6">
+            <div class="sw-card ov-span-4">
               <div class="ov-panel-head">
                 <div>
                   <h6>Kondisi Sensor Alat</h6>
@@ -572,6 +597,7 @@
         <section class="content-area page-section d-none" id="lightning">
           <div class="welcome-section">
             <div>
+              <p class="ov-eyebrow">SENSOR AS3935 · DETEKSI PETIR</p>
               <h3>Pantau Petir</h3>
               <p>
                 Detail aktivitas dan riwayat sambaran petir yang terdeteksi.
@@ -657,13 +683,29 @@
                 <tbody id="ltRecordsBody">
                   <tr>
                     <td colspan="4" class="text-center">
-                      Belum ada petir terdeteksi
+                      <div class="sw-empty-table">
+                        <span class="sw-empty-table__icon"
+                          ><i
+                            class="bi bi-lightning-charge"
+                            aria-hidden="true"
+                          ></i
+                        ></span>
+                        <strong>Belum ada petir terdeteksi</strong>
+                        <span
+                          >Riwayat sambaran akan muncul otomatis saat sensor
+                          AS3935 mendeteksi sinyal.</span
+                        >
+                      </div>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
+
+          <footer class="main-footer">
+            © 2026 STORM WATCH — IF25C EDITION · Sistem Pemantauan Cuaca
+          </footer>
         </section>
 
         <!-- =====================================
@@ -672,6 +714,7 @@
         <section class="content-area page-section d-none" id="weather">
           <div class="welcome-section">
             <div>
+              <p class="ov-eyebrow">TELEMETRI LINGKUNGAN · REAL-TIME</p>
               <h3>Kondisi Cuaca</h3>
               <p>
                 Pantauan suhu, tekanan udara, hujan, dan angin di lokasi alat.
@@ -757,13 +800,26 @@
                 <tbody id="wxRecordsBody">
                   <tr>
                     <td colspan="4" class="text-center">
-                      Belum ada data pengukuran cuaca
+                      <div class="sw-empty-table">
+                        <span class="sw-empty-table__icon"
+                          ><i class="bi bi-cloud-sun" aria-hidden="true"></i
+                        ></span>
+                        <strong>Belum ada data pengukuran cuaca</strong>
+                        <span
+                          >Catatan suhu, tekanan udara, dan curah hujan akan
+                          tampil saat data masuk.</span
+                        >
+                      </div>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
+
+          <footer class="main-footer">
+            © 2026 STORM WATCH — IF25C EDITION · Sistem Pemantauan Cuaca
+          </footer>
         </section>
 
         <!-- =====================================
@@ -772,6 +828,7 @@
         <section class="content-area page-section d-none" id="map">
           <div class="welcome-section">
             <div>
+              <p class="ov-eyebrow">GEOLOKASI STASIUN · KARAWANG</p>
               <h3>Peta Wilayah</h3>
               <p>
                 Titik lokasi pemasangan alat pemantau di Kabupaten Karawang.
@@ -811,6 +868,10 @@
               </li>
             </ul>
           </div>
+
+          <footer class="main-footer">
+            © 2026 STORM WATCH — IF25C EDITION · Sistem Pemantauan Cuaca
+          </footer>
         </section>
 
         <!-- =====================================
@@ -819,6 +880,7 @@
         <section class="content-area page-section d-none" id="devices">
           <div class="welcome-section">
             <div>
+              <p class="ov-eyebrow">DIAGNOSTIK PERANGKAT · ESP32</p>
               <h3>Status Alat</h3>
               <p>
                 Informasi teknis dan koneksi perangkat pemantau UBP Storm Watch.
@@ -894,7 +956,16 @@
                 <tbody id="deviceTableBody">
                   <tr>
                     <td colspan="5" class="text-center">
-                      Belum ada perangkat terdaftar
+                      <div class="sw-empty-table">
+                        <span class="sw-empty-table__icon"
+                          ><i class="bi bi-cpu" aria-hidden="true"></i
+                        ></span>
+                        <strong>Belum ada perangkat terdaftar</strong>
+                        <span
+                          >Daftar perangkat ESP32 akan muncul setelah alat
+                          terhubung ke server.</span
+                        >
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -919,7 +990,22 @@
               </div>
             </div>
           </div>
+
+          <footer class="main-footer">
+            © 2026 STORM WATCH — IF25C EDITION · Sistem Pemantauan Cuaca
+          </footer>
         </section>
+
+        <!-- Tombol melayang Kembali (hanya tampil di mobile < 1024px pada sub-halaman) -->
+        <a
+          href="#overview"
+          class="mobile-back-btn"
+          data-goto="overview"
+          aria-label="Kembali ke halaman Overview"
+        >
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>Kembali</span>
+        </a>
       </main>
     </div>
 

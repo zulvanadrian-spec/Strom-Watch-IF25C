@@ -733,12 +733,12 @@ a {
    UBP STORM WATCH
 ========================================= */
 
-/* Mencegah halaman melebar ke samping */
+/* Mencegah halaman melebar ke samping tanpa merusak position: sticky */
 html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .dashboard-wrapper {
@@ -794,10 +794,10 @@ body {
 
   /* TOPBAR */
   .topbar {
-    width: 100%;
-    min-height: 68px;
+    width: auto;
+    min-height: 58px;
     height: auto;
-    padding: 12px 15px;
+    padding: 8px 14px;
     gap: 10px;
   }
 
@@ -918,7 +918,7 @@ body {
   }
 
   .custom-table {
-    min-width: 550px;
+    min-width: 0;
   }
 
   /* SECTION */
@@ -1426,15 +1426,9 @@ body {
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 900; /* Tetap di bawah sidebar HP (1050) supaya menu tidak ketutup */
+  position: static;
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
   background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(10px);
   border-radius: 20px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  /* 2. Tingkat keburaman (makin besar px, makin buram) */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px); /* agar jalan mulus di Safari/iPhone */
 }
