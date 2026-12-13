@@ -1,34 +1,286 @@
+/* =========================================================
+   STORM WATCH — EARLY WARNING & STATUS RISIKO BADAI
+   Menggunakan palet warna semantik asli dengan hierarki
+   visual tegas, radial glow, dan timeline riwayat.
+   ========================================================= */
+
 .ew-banner {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  align-items: stretch;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.15rem;
   flex-wrap: wrap;
-  margin: 1rem 0;
-  padding: 1rem 1.25rem;
-  border-radius: 8px;
-  border-left: 8px solid var(--ew-color);
+  width: 100%;
+  margin: 0;
+  padding: 1.1rem 1.35rem;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
   background: var(--ew-bg);
-  color: #1b1f23;
+  color: #0f172a;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 8px 22px rgba(15, 23, 42, 0.045);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.ew-banner::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 170px;
+  height: 170px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--ew-color) 0%, transparent 70%);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* Ketika berada di dalam Hero Card Overview, tampil menyatu sebagai Hero */
+.ov-bento-hero .ew-banner {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ov-bento-hero .ew-banner:not(.ew-putus)::before {
+  left: -16px;
+  top: 22%;
+  width: 180px;
+  height: 180px;
+  opacity: 0.12;
+}
+
 .ew-level {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   align-self: center;
-  min-width: 6.5rem;
-  font-size: 1.6rem;
+  min-width: 6.75rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 0 0 4px rgba(255, 255, 255, 0.35);
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--ew-color);
 }
-.ew-body { flex: 1 1 16rem; }
-.ew-text { font-weight: 600; }
-.ew-reasons { margin: .35rem 0 0; padding-left: 1.1rem; font-size: .92rem; }
-.ew-history { align-self: center; font-size: .85rem; }
-.ew-history ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+
+.ov-bento-hero .ew-level {
+  align-self: flex-start;
+  font-size: clamp(1.4rem, 1.15rem + 0.85vw, 1.85rem);
+  padding: 8px 18px;
+}
+
+.ew-level::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ew-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ew-color) 20%, transparent);
+  flex-shrink: 0;
+}
+
+.ew-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.ov-bento-hero .ew-body {
+  flex: 0 1 auto;
+  width: 100%;
+}
+
+.ew-text {
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.ov-bento-hero .ew-text {
+  font-size: clamp(1rem, 0.92rem + 0.3vw, 1.15rem);
+}
+
+.ew-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-reasons li {
+  position: relative;
+  padding: 6px 12px 6px 26px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  line-height: 1.4;
+}
+
+.ew-reasons li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--ew-color);
+  opacity: 0.85;
+}
+
+.ew-history {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.ov-bento-hero .ew-history {
+  align-self: flex-start;
+  width: 100%;
+}
+
+.ew-history summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.ew-history summary:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.ew-history summary:active {
+  transform: scale(0.97);
+}
+
+.ew-history summary:focus-visible {
+  outline: 2px solid var(--ew-color);
+  outline-offset: 2px;
+}
+
+.ew-history ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: grid;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-history ul li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+.ew-history ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ew-color);
+  opacity: 0.7;
+}
+
+/* Status Putus / Menunggu Koneksi */
+.ew-banner.ew-putus {
+  --ew-color: #5b6470;
+  --ew-bg: #eceff2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(241, 245, 249, 0.85);
+  border: 1px dashed rgba(100, 116, 139, 0.35);
+}
+
+.ew-banner.ew-putus::before {
+  content: "";
+  position: static;
+  transform: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
 
 .ew-aman    { --ew-color: #1f7a4d; --ew-bg: #e7f4ec; }
 .ew-waspada { --ew-color: #8a6d00; --ew-bg: #fff6d6; }
 .ew-siaga   { --ew-color: #b34700; --ew-bg: #ffe9d6; }
 .ew-bahaya  { --ew-color: #b3001b; --ew-bg: #ffe0e4; }
-.ew-putus   { --ew-color: #5b6470; --ew-bg: #eceff2; display: block; }
 
-.ew-bahaya .ew-level { animation: ew-pulse 1.2s ease-in-out infinite; }
-@keyframes ew-pulse { 50% { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .ew-bahaya .ew-level { animation: none; } }
+.ew-bahaya .ew-level::before {
+  animation: ew-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ew-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-banner,
+  .ew-history summary {
+    transition: none;
+  }
+  .ew-bahaya .ew-level::before {
+    animation: none;
+  }
+}
