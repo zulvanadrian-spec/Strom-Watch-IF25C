@@ -3,7 +3,8 @@
  */
 (function () {
   const CONFIG = {
-    endpoint: "/ringkasan",
+    // sama dengan api.js: relatif jika dibuka dari server.py (port 8000), selain itu ke host:8000
+    endpoint: (location.port === "8000" ? "" : `http://${location.hostname || "127.0.0.1"}:8000`) + "/ringkasan",
     intervalMs: 3000,
     strikeActiveMin: 30,          // petir dianggap aktif sekian menit sejak sambaran terakhir
     lightningKm: { waspada: 20, siaga: 10, bahaya: 5 },   // jarak sambaran (km), makin dekat makin berbahaya
@@ -18,7 +19,7 @@
     strikeKm:    ["petir_terbaru.0.jarak_km", "jarak_km", "lightning.distance", "petir.jarak", "distance"],
     wind:        ["cuaca_terbaru.angin", "wind.speed", "wind_ms"],
     pressure:    ["cuaca_terbaru.tekanan", "weather.pressure", "bmp.pressure", "pressure", "tekanan"],
-    rain:        ["cuaca_terbaru.hujan", "rain.status", "rain"]
+    rain:        ["cuaca_terbaru.rain_status", "rain_status", "rain.status", "rain"]
   };
 
   const LEVELS = [
@@ -130,7 +131,9 @@
     try {
       const res = await fetch(CONFIG.endpoint, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      const result = evaluate(await res.json(), now);
+      const json = await res.json();
+      if (json.status === "offline") throw new Error("alat offline");
+      const result = evaluate(json, now);
       if (result.level !== state.level) {
         if (state.level !== -1) {
           state.history.unshift({ time: new Date(now).toLocaleTimeString("id-ID"), name: LEVELS[result.level].name });

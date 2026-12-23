@@ -10,13 +10,18 @@ import { initMap, updateMapDevice } from "./map.js";
 // Pengambilan data dari backend (/ringkasan)
 // ========================================
 
-const BACKEND_URL = "http://127.0.0.1:8000";
+// Alamat backend:
+// - dashboard dibuka dari server.py (http://IP-LAPTOP:8000)  -> pakai alamat yang sama
+// - dibuka lewat Live Server / file langsung -> arahkan ke port 8000 di host yang sama
+const BACKEND_URL =
+  location.port === "8000"
+    ? ""
+    : `http://${location.hostname || "127.0.0.1"}:8000`;
 const REFRESH_MS = 1000;
 
-// Batas nilai rain sensor untuk dianggap "hujan".
-// Angka ini sementara. Sesuaikan dengan nilai asli sensor
-// (kering vs basah) setelah alat diuji.
-const HUJAN_AMBANG = 0.5;
+// Batas nilai rain sensor (persen kebasahan 0-100 dari ESP32) untuk dianggap "hujan".
+// 15 = batas "GERIMIS" di firmware main.cpp.
+const HUJAN_AMBANG = 15;
 
 const $ = (id) => document.getElementById(id);
 
@@ -550,7 +555,7 @@ function updateLightning(data) {
 
   setText("ltTotal", data.total_petir ?? "—");
   setText("ltLast", petir.length ? jamWIB(petir[0].t) + " WIB" : "—");
-  setText("ltStrength", petir.length ? petir[0].sig + " dB" : "—");
+  setText("ltStrength", petir.length ? String(petir[0].energi ?? petir[0].sig) : "—");
 
   const status = $("ltStatus");
   if (status) {
@@ -596,10 +601,10 @@ function updateLightning(data) {
       ? petir
           .map(
             (e) =>
-              `<tr><td>${jamWIB(e.t)}</td><td>${e.sig}</td><td>${e.dur}</td><td>${e.rise}</td></tr>`,
+              `<tr><td>${jamWIB(e.t)}</td><td>${e.energi ?? e.sig ?? "—"}</td><td>${e.jarak_km ?? "—"} km</td></tr>`,
           )
           .join("")
-      : '<tr><td colspan="4" class="text-center">Belum ada sinyal petir</td></tr>';
+      : '<tr><td colspan="3" class="text-center">Belum ada sinyal petir</td></tr>';
   }
 }
 
@@ -701,7 +706,7 @@ function updateDevices(data) {
   renderDeviceStatistics(perangkat);
   renderDeviceTable(perangkat);
   renderDeviceInfo(perangkat[0] || null);
-  updateMapDevice(perangkat[0] || null);
+  updateMapDevice(perangkat[0] || null, data.petir_terbaru || [], data.server_time);
 
   setText("lastCommunication", perangkat.length ? perangkat[0].last_seen : "—");
 }
