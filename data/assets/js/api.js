@@ -6,7 +6,7 @@ import {
 import { initMap, updateMapDevice } from "./map.js";
 
 // ========================================
-// UBP STORM WATCH
+// STORM WATCH
 // Pengambilan data dari backend (/ringkasan)
 // ========================================
 
@@ -53,7 +53,7 @@ function upsertChart(name, canvasId, data, options) {
   if (!canvas || typeof Chart === "undefined") return;
 
   if (!charts[name]) {
-    charts[name] = new Chart(canvas, { data, options });
+    charts[name] = new Chart(canvas, { type: "line", data, options });
   } else {
     charts[name].data = data;
     charts[name].update("none");
@@ -186,7 +186,7 @@ function setConnection(online) {
   const topbarStatus = document.querySelector(".live-indicator");
   if (topbarStatus) {
     topbarStatus.innerHTML = online
-      ? `<span class="status-dot" style="background:${color}"></span> LIVE DATA`
+      ? `<span class="status-dot" style="background:${color}"></span> SENSOR AKTIF`
       : `<span class="status-dot" style="background:${color}"></span> TERPUTUS`;
     topbarStatus.style.color = "";
     topbarStatus.classList.toggle("is-online", online);
@@ -555,7 +555,10 @@ function updateLightning(data) {
 
   setText("ltTotal", data.total_petir ?? "—");
   setText("ltLast", petir.length ? jamWIB(petir[0].t) + " WIB" : "—");
-  setText("ltStrength", petir.length ? String(petir[0].energi ?? petir[0].sig) : "—");
+  setText(
+    "ltStrength",
+    petir.length ? String(petir[0].energi ?? petir[0].sig) : "—",
+  );
 
   const status = $("ltStatus");
   if (status) {
@@ -706,7 +709,11 @@ function updateDevices(data) {
   renderDeviceStatistics(perangkat);
   renderDeviceTable(perangkat);
   renderDeviceInfo(perangkat[0] || null);
-  updateMapDevice(perangkat[0] || null, data.petir_terbaru || [], data.server_time);
+  updateMapDevice(
+    perangkat[0] || null,
+    data.petir_terbaru || [],
+    data.server_time,
+  );
 
   setText("lastCommunication", perangkat.length ? perangkat[0].last_seen : "—");
 }
@@ -727,12 +734,24 @@ async function fetchDashboardData() {
     updateDevices(data);
 
     setConnection(true);
+
+    if (data.status !== "online") {
+      const top = document.querySelector(".live-indicator");
+      if (top) {
+        top.innerHTML = `<span class="status-dot"></span> SENSOR MATI`;
+        top.classList.replace("is-online", "is-offline");
+      }
+      setText("systemStatusText", "Server aktif, sensor mati");
+      document.body.dataset.connection = "offline";
+      document.querySelectorAll(".status-dot").forEach((dot) => {
+        dot.style.background = "#ef4444";
+      });
+    }
   } catch (error) {
     console.error("Gagal ambil data:", error);
     setConnection(false);
   }
 }
-
 initMap();
 
 fetchDashboardData();
